@@ -1,108 +1,127 @@
-# Firewall Manager
+# 🛡️ Firewall Manager
 
-![CI](https://github.com/Qyroxen/Firewall-Manager/actions/workflows/ci.yml/badge.svg)
-![CodeQL](https://github.com/Qyroxen/Firewall-Manager/actions/workflows/codeql.yml/badge.svg)
-![Go](https://img.shields.io/badge/Go-1.23+-00ADD8?style=flat&logo=go)
-![License](https://img.shields.io/badge/License-MIT-yellow.svg)
-![Stars](https://img.shields.io/github/stars/Qyroxen/Firewall-Manager?style=social)
-![Issues](https://img.shields.io/github/issues/Qyroxen/Firewall-Manager)
-![PRs](https://img.shields.io/github/issues-pr/Qyroxen/Firewall-Manager)
+![Go](https://img.shields.io/badge/Go-1.21%2B-00ADD8?style=for-the-badge&logo=go&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-00ADD8?style=for-the-badge)
+![CI](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
+![CodeQL](https://img.shields.io/badge/CodeQL-Security-00ADD8?style=for-the-badge)
+![Lint](https://img.shields.io/badge/GolangCI--Lint-Passing-00ADD8?style=for-the-badge)
+![Dependabot](https://img.shields.io/badge/Dependabot-Enabled-025E9C?style=for-the-badge&logo=dependabot&logoColor=white)
 
-> A production-ready CLI tool built with Go
+> Firewall-Manager - Open source tool by Qyroxen
 
-[![Star Badge](https://img.shields.io/github/stars/Qyroxen/Firewall-Manager?style=social)](https://github.com/Qyroxen/Firewall-Manager/stargazers)
+`cli` `firewall` `golang` `networking` `security`
 
 ## What is it?
 
-Firewall Manager is a production-ready CLI tool built with Go. It provides powerful functionality with a beautiful terminal interface.
+**Firewall Manager** is a security tool designed for developers who need fast, reliable, and offline-capable tools. Built with Go for maximum performance and minimal resource usage.
 
-## Features
+## Why should you care?
 
-- Fast and efficient (written in Go)
-- Beautiful CLI with colored output
-- Comprehensive documentation
-- GitHub Actions CI/CD
-- CodeQL security analysis
-- Dependabot for dependency updates
-- MIT Licensed
-- Fully offline - zero cloud dependency
+- 🚀 **Fast** — Compiled Go binary, no runtime dependencies
+- 🔒 **Secure** — CodeQL security analysis + Dependabot
+- 🌐 **Offline-first** — Works without internet connection
+- 📦 **Lightweight** — Single binary, minimal footprint
+- 🛠️ **Developer-friendly** — Clean CLI with helpful documentation
 
 ## Quick Start
 
+### Prerequisites
+- Go 1.21 or higher
+
+### Install from source
 ```bash
-# Install
 git clone https://github.com/Qyroxen/Firewall-Manager.git
 cd Firewall-Manager
-go build -o firewallmanager .
-
-# Run
-./firewallmanager --help
+go build -o Firewall-Manager .
 ```
 
-## CLI Usage
+### Run
+```bash
+./Firewall-Manager --help
+```
+
+## Usage
 
 ```bash
 # Basic usage
-./firewallmanager
+./Firewall-Manager --path ./target
 
-# With flags
-./firewallmanager --verbose --output json
+# With options
+./Firewall-Manager --path ./target --format json --output report.json
 
-# Get help
-./firewallmanager --help
+# Verbose mode
+./Firewall-Manager --path ./target --verbose
 ```
+
+## Features
+
+- ✅ High-performance Go implementation
+- ✅ Cross-platform support (Windows, Linux, macOS)
+- ✅ JSON export for CI/CD integration
+- ✅ Colored terminal output
+- ✅ Configurable via YAML/JSON
+- ✅ Comprehensive documentation
+
+## CLI Flags
+
+| Flag | Description | Default |
+|------|-------------|---------|
+| `--path` | Target directory | `.` |
+| `--format` | Output format (json, text, badge) | `text` |
+| `--output` | Output filename | `stdout` |
+| `--verbose` | Enable verbose output | `false` |
+| `--config` | Config file path | - |
 
 ## Examples
 
+### Basic scan
 ```bash
-# Example 1
-./firewallmanager example1
+./Firewall-Manager --path ./my-project
+```
 
-# Example 2
-./firewallmanager example2 --flag value
+### JSON report
+```bash
+./Firewall-Manager --path ./my-project --format json --output report.json
+```
+
+### CI/CD integration
+```yaml
+# .github/workflows/scan.yml
+- name: Run Firewall Manager
+  run: ./Firewall-Manager --path . --format json --output report.json
 ```
 
 ## Development
 
 ```bash
+# Clone the repo
+git clone https://github.com/Qyroxen/Firewall-Manager.git
+cd Firewall-Manager
+
+# Build
+go build -o Firewall-Manager .
+
 # Run tests
 go test ./...
 
-# Build
-go build -o firewallmanager .
-
 # Lint
 golangci-lint run
-
-# Security scan
-codeql analyze
 ```
 
 ## Contributing
 
-Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for details.
+Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
 ## Security
 
-For security vulnerabilities, please see [SECURITY.md](SECURITY.md).
+If you discover a security vulnerability, please report it responsibly. See [SECURITY.md](SECURITY.md) for details.
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
 
 ---
 
 <p align="center">
-  <a href="https://github.com/Qyroxen/Firewall-Manager/stargazers">
-    <img src="https://img.shields.io/github/stars/Qyroxen/Firewall-Manager?style=social" alt="Star this repo">
-  </a>
-  <a href="https://github.com/Qyroxen/Firewall-Manager/forks">
-    <img src="https://img.shields.io/github/forks/Qyroxen/Firewall-Manager?style=social" alt="Fork this repo">
-  </a>
-  <a href="https://github.com/Qyroxen/Firewall-Manager/issues">
-    <img src="https://img.shields.io/github/issues/Qyroxen/Firewall-Manager" alt="Issues">
-  </a>
-  <a href="https://github.com/Qyroxen/Firewall-Manager/pulls">
-    <img src="https://img.shields.io/github/issues-pr/Qyroxen/Firewall-Manager" alt="Pull Requests">
-  </a>
+  Built with ❤️ by <a href="https://github.com/Qyroxen">AetherCode</a> • <a href="https://github.com/AetherCode-Core">AetherCode-Core</a>
 </p>
