@@ -1,37 +1,67 @@
-
 package main
 
 import (
 	"fmt"
-	"net"
 	"os"
 	"strconv"
 	"strings"
-	"time"
 )
 
+type rule struct {
+	action  string // allow/deny
+	proto   string
+	port    int
+	src     string
+}
+
 func main() {
-	host := "127.0.0.1"
-	ports := []int{22, 80, 443, 8080}
-	if len(os.Args) > 1 {
-		host = os.Args[1]
+	if len(os.Args) < 2 {
+		fmt.Println("usage: firewall-manager <rules.txt> [list|check <port>]")
+		os.Exit(1)
 	}
+	rules := loadRules(os.Args[1])
+	cmd := "list"
 	if len(os.Args) > 2 {
-		ports = ports[:0]
-		for _, q := range strings.Split(os.Args[2], ",") {
-			if n, err := strconv.Atoi(q); err == nil {
-				ports = append(ports, n)
+		cmd = os.Args[2]
+	}
+	switch cmd {
+	case "list":
+		for i, r := range rules {
+			fmt.Printf("[%d] %s %s port %d from %s\n", i, r.action, r.proto, r.port, r.src)
+		}
+		fmt.Printf("\n%d rules\n", len(rules))
+	case "check":
+		if len(os.Args) < 4 {
+			fmt.Fprintln(os.Stderr, "need port")
+			os.Exit(1)
+		}
+		port, _ := strconv.Atoi(os.Args[3])
+		for _, r := range rules {
+			if r.port == port || r.port == 0 {
+				fmt.Printf("port %d: %s (%s from %s)\n", port, r.action, r.proto, r.src)
+				if r.action == "deny" {
+					os.Exit(1)
+				}
+				return
 			}
 		}
+		fmt.Printf("port %d: no rule (default allow)\n", port)
 	}
-	for _, p := range ports {
-		addr := fmt.Sprintf("%s:%d", host, p)
-		c, err := net.DialTimeout("tcp", addr, 2*time.Second)
-		if err != nil {
-			fmt.Printf("%-24s closed\n", addr)
+}
+
+func loadRules(path string) []rule {
+	var rules []rule
+	data, _ := os.ReadFile(path)
+	for _, line := range strings.Split(string(data), "\n") {
+		t := strings.TrimSpace(line)
+		if t == "" || strings.HasPrefix(t, "#") {
 			continue
 		}
-		fmt.Printf("%-24s open\n", addr)
-		c.Close()
+		parts := strings.Fields(t)
+		if len(parts) >= 4 {
+			port, _ := strconv.Atoi(parts[2])
+			rules = append(rules, rule{parts[0], parts[1], port, parts[3]})
+		}
 	}
+	return rules
 }
